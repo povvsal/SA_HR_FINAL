@@ -1,57 +1,56 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="space-y-4">
-    <div class="flex justify-between items-center">
-        <h1 class="text-2xl font-semibold text-gray-900">My Leave Requests</h1>
-        <a href="{{ route('employee.leaves.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
-            Apply Leave
+<div>
+    <div>
+        <h1>My Leave Requests</h1>
+        <a href="{{ route('employee.leaves.create') }}"> Apply Leave
         </a>
     </div>
 
-    <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
-        <form method="GET" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <select name="status" class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+    <div>
+        <form method="GET">
+            <select name="status">
                 <option value="">All Statuses</option>
                 <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
                 <option value="approved" {{ request('status') == 'approved' ? 'selected' : '' }}>Approved</option>
                 <option value="rejected" {{ request('status') == 'rejected' ? 'selected' : '' }}>Rejected</option>
                 <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
             </select>
-            <button type="submit" class="bg-gray-100 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-200">Filter</button>
+            <button type="submit">Filter</button>
         </form>
     </div>
 
-    <div class="bg-white rounded-lg shadow border border-gray-200 overflow-hidden">
-        <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
+    <div>
+        <table>
+            <thead>
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Period</th>
-                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Days</th>
-                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Status</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    <th>Type</th>
+                    <th>Period</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
+            <tbody>
                 @forelse($leaveRequests as $leave)
                     <tr>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $leave->leaveType?->name ?? 'N/A' }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <td>{{ $leave->leaveType?->name ?? 'N/A' }}</td>
+                        <td>
                             {{ $leave->start_date->format('M d') }} - {{ $leave->end_date->format('M d') }}
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-900">{{ $leave->days }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center">
-                            <span class="px-2 py-1 text-xs font-medium rounded-full {{ $leave->getStatusBadgeClass() }}">
+                        <td>{{ $leave->days }}</td>
+                        <td>
+                            <span>
                                 {{ ucfirst($leave->status) }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-right">
-                            <a href="{{ route('employee.leaves.show', $leave->id) }}" class="text-blue-600 hover:text-blue-900 text-sm">View</a>
+                        <td>
+                            <a href="{{ route('employee.leaves.show', $leave->id) }}">View</a>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-6 py-4 text-center text-gray-500">No leave requests found.</td></tr>
+                    <tr><td colspan="5">No leave requests found.</td></tr>
                 @endforelse
             </tbody>
         </table>

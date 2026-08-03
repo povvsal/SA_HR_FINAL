@@ -41,15 +41,4 @@ class Attendance extends Model
     {
         return $query->whereMonth('date', $month)->whereYear('date', $year);
     }
-
-    public function getStatusBadgeClass(): string
-    {
-        return match ($this->status) {
-            'present' => 'bg-green-100 text-green-800',
-            'absent' => 'bg-red-100 text-red-800',
-            'late' => 'bg-yellow-100 text-yellow-800',
-            'half_day' => 'bg-orange-100 text-orange-800',
-            default => 'bg-gray-100 text-gray-800',
-        };
-    }
 }

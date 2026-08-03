@@ -72,7 +72,7 @@ class HrSystemSeeder extends Seeder
         $admin = User::create([
             'name' => 'Admin User',
             'email' => 'admin@setec.edu',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('password'),
             'role' => 'admin',
             'employee_id' => 'EMP-0001',
             'phone' => '012 345 6789',
@@ -90,7 +90,7 @@ class HrSystemSeeder extends Seeder
         $hr = User::create([
             'name' => 'HR Manager',
             'email' => 'hr@setec.edu',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('password'),
             'role' => 'hr',
             'employee_id' => 'EMP-0002',
             'phone' => '012 345 6790',
@@ -112,7 +112,7 @@ class HrSystemSeeder extends Seeder
         $itManager = User::create([
             'name' => 'John Smith',
             'email' => 'john.smith@setec.edu',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('password'),
             'role' => 'hr',
             'employee_id' => 'EMP-0003',
             'phone' => '012 345 6791',
@@ -134,7 +134,7 @@ class HrSystemSeeder extends Seeder
         $financeManager = User::create([
             'name' => 'Sarah Johnson',
             'email' => 'sarah.johnson@setec.edu',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('password'),
             'role' => 'hr',
             'employee_id' => 'EMP-0004',
             'phone' => '012 345 6792',
@@ -247,7 +247,7 @@ class HrSystemSeeder extends Seeder
             User::create([
                 'name' => $emp['name'],
                 'email' => $emp['email'],
-                'password' => Hash::make('password123'),
+                'password' => Hash::make('password'),
                 'role' => 'employee',
                 'employee_id' => $emp['employee_id'],
                 'phone' => $emp['phone'],
@@ -268,7 +268,7 @@ class HrSystemSeeder extends Seeder
         User::create([
             'name' => 'Employee User',
             'email' => 'employee@setec.edu',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('password'),
             'role' => 'employee',
             'employee_id' => 'EMP-0012',
             'phone' => '070 890 123',

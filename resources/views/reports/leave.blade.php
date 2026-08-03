@@ -1,89 +1,85 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="space-y-6">
-    <div class="flex justify-between items-center">
-        <h1 class="text-2xl font-semibold text-gray-900">Leave Report</h1>
-        <div class="flex space-x-2">
-            <a href="{{ route('admin.reports') }}" class="text-gray-600 hover:text-gray-900">Back to Reports</a>
-            <a href="{{ route('admin.reports.export', 'leave') }}" target="_blank"
-                class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">
-                Export CSV
+<div>
+    <div>
+        <h1>Leave Report</h1>
+        <div>
+            <a href="{{ route('admin.reports') }}">Back to Reports</a>
+            <a href="{{ route('admin.reports.export', 'leave') }}" target="_blank"> Export CSV
             </a>
         </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
-        <form method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <select name="employee_id" class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+    <div>
+        <form method="GET">
+            <select name="employee_id">
                 <option value="">All Employees</option>
                 @foreach($employees as $emp)
                     <option value="{{ $emp->id }}" {{ request('employee_id') == $emp->id ? 'selected' : '' }}>{{ $emp->name }}</option>
                 @endforeach
             </select>
-            <select name="leave_type_id" class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+            <select name="leave_type_id">
                 <option value="">All Types</option>
                 @foreach($leaveTypes as $type)
                     <option value="{{ $type->id }}" {{ request('leave_type_id') == $type->id ? 'selected' : '' }}>{{ $type->name }}</option>
                 @endforeach
             </select>
-            <input type="number" name="year" placeholder="Year" value="{{ $year }}"
-                class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
-                Generate
+            <input type="number" name="year" placeholder="Year" value="{{ $year }}">
+            <button type="submit"> Generate
             </button>
         </form>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="bg-white rounded-lg shadow border border-gray-200 p-4 text-center">
-            <p class="text-sm text-gray-500">Total</p>
-            <p class="text-2xl font-bold text-gray-900">{{ $summary['total'] }}</p>
+    <div>
+        <div>
+            <p>Total</p>
+            <p>{{ $summary['total'] }}</p>
         </div>
-        <div class="bg-white rounded-lg shadow border border-gray-200 p-4 text-center">
-            <p class="text-sm text-gray-500">Approved</p>
-            <p class="text-2xl font-bold text-green-600">{{ $summary['approved'] }}</p>
+        <div>
+            <p>Approved</p>
+            <p>{{ $summary['approved'] }}</p>
         </div>
-        <div class="bg-white rounded-lg shadow border border-gray-200 p-4 text-center">
-            <p class="text-sm text-gray-500">Rejected</p>
-            <p class="text-2xl font-bold text-red-600">{{ $summary['rejected'] }}</p>
+        <div>
+            <p>Rejected</p>
+            <p>{{ $summary['rejected'] }}</p>
         </div>
-        <div class="bg-white rounded-lg shadow border border-gray-200 p-4 text-center">
-            <p class="text-sm text-gray-500">Total Days</p>
-            <p class="text-2xl font-bold text-purple-600">{{ $summary['total_days'] }}</p>
+        <div>
+            <p>Total Days</p>
+            <p>{{ $summary['total_days'] }}</p>
         </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow border border-gray-200 overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
+    <div>
+        <table>
+            <thead>
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Employee</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Period</th>
-                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Days</th>
-                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Status</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reason</th>
+                    <th>Employee</th>
+                    <th>Type</th>
+                    <th>Period</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Reason</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
+            <tbody>
                 @forelse($leaveRequests as $leave)
                     <tr>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $leave->employee?->name ?? 'N/A' }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $leave->leaveType?->name ?? 'N/A' }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <td>{{ $leave->employee?->name ?? 'N/A' }}</td>
+                        <td>{{ $leave->leaveType?->name ?? 'N/A' }}</td>
+                        <td>
                             {{ $leave->start_date->format('Y-m-d') }} - {{ $leave->end_date->format('Y-m-d') }}
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-900">{{ $leave->days }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center">
-                            <span class="px-2 py-1 text-xs font-medium rounded-full {{ $leave->getStatusBadgeClass() }}">
+                        <td>{{ $leave->days }}</td>
+                        <td>
+                            <span>
                                 {{ ucfirst($leave->status) }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ Str::limit($leave->reason ?? '-', 50) }}</td>
+                        <td>{{ Str::limit($leave->reason ?? '-', 50) }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="px-6 py-4 text-center text-gray-500">No leave records found.</td></tr>
+                    <tr><td colspan="6">No leave records found.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -77,7 +77,7 @@ class LeaveController extends Controller
 
         $leaveRequest = LeaveRequest::create($data);
 
-        return redirect()->route('leave.index')
+        return redirect()->route('leaves.my')
             ->with('success', 'Leave request submitted successfully.');
     }
 
@@ -149,7 +149,7 @@ class LeaveController extends Controller
             }
         }
 
-        return redirect()->route('leave.index')
+        return redirect()->route('leaves.my')
             ->with('success', 'Leave request cancelled.');
     }
 

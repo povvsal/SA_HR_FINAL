@@ -53,7 +53,7 @@ class AttendanceController extends Controller
         $lateMinutes = 0;
 
         if (now()->gt(now()->setTimeFrom('09:00:00'))) {
-            $lateMinutes = now()->setTimeFrom('09:00:00')->diffInMinutes(now());
+            $lateMinutes = (int) now()->setTimeFrom('09:00:00')->diffInMinutes(now());
         }
 
         Attendance::create([

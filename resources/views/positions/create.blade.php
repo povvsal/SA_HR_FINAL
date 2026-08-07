@@ -1,40 +1,45 @@
 @extends('layouts.app')
 
+@section('header', 'Add Position')
+
 @section('content')
-<div>
-    <div>
-        <h1>Add Position</h1>
-        <a href="{{ route('positions.index') }}">Back</a>
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-gray-800">Add Position</h1>
+        <a href="{{ route('positions.index') }}" class="btn-secondary">Back</a>
     </div>
 
-    <form method="POST" action="{{ route('positions.store') }}">
-        @csrf
+    <div class="card p-6">
+        <form method="POST" action="{{ route('positions.store') }}" id="position-form">
+            @csrf
+            <div class="space-y-4">
+                <div>
+                    <label class="form-label">Title *</label>
+                    <input type="text" name="title" value="{{ old('title') }}" required class="form-input @error('title') border-danger-500 @enderror">
+                    @error('title') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
 
-        <div>
-            <div>
-                <label>Title *</label>
-                <input type="text" name="title" value="{{ old('title') }}" required>
+                <div>
+                    <label class="form-label">Department</label>
+                    <select name="department_id" class="form-input @error('department_id') border-danger-500 @enderror">
+                        <option value="">Select Department</option>
+                        @foreach($departments as $dept)
+                            <option value="{{ $dept->id }}" {{ old('department_id', $position->department_id ?? null) == $dept->id ? 'selected' : '' }}>{{ $dept->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('department_id') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="form-label">Description</label>
+                    <textarea name="description" rows="3" class="form-input">{{ old('description') }}</textarea>
+                </div>
             </div>
+        </form>
+    </div>
 
-            <div>
-                <label>Department</label>
-                <select name="department_id">
-                    <option value="">Select Department</option>
-                    @foreach($departments as $dept)
-                        <option value="{{ $dept->id }}" {{ old('department_id', $position->department_id ?? null) == $dept->id ? 'selected' : '' }}>{{ $dept->name }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div>
-                <label>Description</label>
-                <textarea name="description" rows="3">{{ old('description') }}</textarea>
-            </div>
-        </div>
-
-        <div>
-            <button type="submit">Save</button>
-        </div>
-    </form>
+    <div class="flex justify-end">
+        <button type="submit" form="position-form" class="btn-primary">Save</button>
+    </div>
 </div>
 @endsection

@@ -1,94 +1,90 @@
 @extends('layouts.app')
 
+@section('header', 'Employee Dashboard')
+
 @section('content')
-<div>
+<div class="space-y-6">
     <div>
-        <h1>Employee Dashboard</h1>
-        <div>
-            {{ now()->format('l, F j, Y') }}
-        </div>
+        <h1 class="text-2xl font-bold text-gray-800">Employee Dashboard</h1>
+        <p class="mt-1 text-sm text-gray-600">{{ now()->format('l, F j, Y') }}</p>
     </div>
 
-    @if($user->photo)
-        @php $photoUrl = asset('storage/' . $user->photo); @endphp
-    @else
-        @php $photoUrl = null; @endphp
-    @endif
+    @php
+        $user = auth()->user();
+        $photoUrl = $user->photo ? asset('storage/' . $user->photo) : null;
+    @endphp
 
-    <div>
-        <div>
-            @if($photoUrl)
-                <img src="{{ $photoUrl }}" alt="Profile">
-            @else
-                <div>
-                    <span>{{ substr($user->name, 0, 1) }}</span>
-                </div>
-            @endif
+    <div class="card p-6">
+        <div class="flex items-center gap-6">
+            <div class="avatar-lg">
+                @if($photoUrl)
+                    <img src="{{ $photoUrl }}" alt="Profile" class="h-full w-full rounded-full object-cover">
+                @else
+                    <div class="flex h-full w-full items-center justify-center rounded-full bg-primary-600 text-white">{{ substr($user->name, 0, 1) }}</div>
+                @endif
+            </div>
             <div>
-                <h2>{{ $user->name }}</h2>
-                <p>{{ $user->position?->title ?? 'N/A' }} - {{ $user->department?->name ?? 'N/A' }}</p>
-                <p>Employee ID: {{ $user->employee_id }}</p>
-                <p>Joined: {{ $user->hire_date?->format('M d, Y') ?? 'N/A' }}</p>
+                <h2 class="text-xl font-bold text-gray-800">{{ $user->name }}</h2>
+                <p class="text-gray-600">{{ $user->position?->title ?? 'N/A' }} - {{ $user->department?->name ?? 'N/A' }}</p>
+                <p class="text-sm text-gray-500">Employee ID: {{ $user->employee_id }} | Joined: {{ $user->hire_date?->format('M d, Y') ?? 'N/A' }}</p>
             </div>
         </div>
     </div>
 
-    <div>
-        <div>
-            <div>
-                <div>
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="card p-6">
+            <div class="flex items-center gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-primary-600">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
                 <div>
-                    <dt>Attendance Status</dt>
-                    <dd>
+                    <dt class="text-sm font-medium text-gray-500">Attendance Status</dt>
+                    <dd class="text-lg font-bold text-gray-800">
                         @if($attendance_today)
                             @if($attendance_today->check_out)
-                                <span>Completed</span>
+                                <span class="text-success-600">Completed</span>
                             @else
-                                <span>Checked in</span>
+                                <span class="text-primary-600">Checked in</span>
                             @endif
                         @else
-                            <span>Not checked in</span>
+                            <span class="text-gray-500">Not checked in</span>
                         @endif
                     </dd>
                 </div>
             </div>
         </div>
 
-        <div>
-            <div>
-                <div>
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="card p-6">
+            <div class="flex items-center gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-primary-600">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 8c-2.21 0-4.21.57-6 1.5V6a6 6 0 016-6 6 6 6 0 016 6v1.5c-1.79-.93-3.79-1.5-6-1.5z"></path>
                     </svg>
                 </div>
                 <div>
-                    <dt>This Month Work</dt>
-                    <dd>{{ number_format($attendance_month->sum('worked_hours'), 1) }} hrs</dd>
-                    <dd>{{ number_format($attendance_month->sum('overtime_hours'), 1) }} overtime hrs</dd>
+                    <dt class="text-sm font-medium text-gray-500">This Month Work</dt>
+                    <dd class="text-lg font-bold text-gray-800">{{ number_format($attendance_month->sum('worked_hours'), 1) }} hrs</dd>
+                    <dd class="text-sm text-gray-500">{{ number_format($attendance_month->sum('overtime_hours'), 1) }} overtime hrs</dd>
                 </div>
             </div>
         </div>
 
-        <div>
-            <div>
-                <div>
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="card p-6">
+            <div class="flex items-center gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-100 text-primary-600">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 8c-2.21 0-4.21.57-6 1.5V6a6 6 0 016-6v10l3 3z"></path>
                     </svg>
                 </div>
                 <div>
-                    <dt>Leave Balance</dt>
-                    <dd>
-                        @php
-                            $totalRemaining = $leave_balance->sum('remaining_days');
-                        @endphp
+                    <dt class="text-sm font-medium text-gray-500">Leave Balance</dt>
+                    <dd class="text-lg font-bold text-gray-800">
+                        @php $totalRemaining = $leave_balance->sum('remaining_days'); @endphp
                         {{ $totalRemaining }} days remaining
                     </dd>
                 </div>
@@ -96,131 +92,63 @@
         </div>
     </div>
 
-    <div>
-        <div>
-            <div>
-                <h3>Quick Actions</h3>
-            </div>
-            <div>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="card p-6">
+            <h3 class="mb-4 text-lg font-semibold text-gray-800">Quick Actions</h3>
+            <div class="space-y-3">
                 @if($attendance_today && ! $attendance_today->check_in)
                     <form method="POST" action="{{ route('employee.attendance.check-in') }}">
                         @csrf
-                        <button type="submit"> Check In
-                        </button>
+                        <button type="submit" class="btn-primary w-full">Check In</button>
                     </form>
                 @elseif($attendance_today && $attendance_today->check_in && ! $attendance_today->check_out)
                     <form method="POST" action="{{ route('employee.attendance.check-out') }}">
                         @csrf
-                        <button type="submit"> Check Out
-                        </button>
+                        <button type="submit" class="btn-primary w-full">Check Out</button>
                     </form>
                 @else
                     <form method="POST" action="{{ route('employee.attendance.check-in') }}">
                         @csrf
-                        <button type="submit"
-                            {{ $attendance_today && $attendance_today->check_out ? 'disabled' : '' }}> Check In
-                        </button>
+                        <button type="submit" class="btn-primary w-full"
+                            {{ $attendance_today && $attendance_today->check_out ? 'disabled' : '' }}>Check In</button>
                     </form>
                 @endif
 
-                <a href="{{ route('employee.leaves.create') }}"> Apply Leave
-                </a>
-
-                <a href="{{ route('employee.attendance.my') }}"> View My Attendance
-                </a>
-
-                <a href="{{ route('employee.leaves.balance') }}"> My Leave Balance
-                </a>
+                <a href="{{ route('employee.leaves.create') }}" class="btn-secondary w-full">Apply Leave</a>
+                <a href="{{ route('employee.attendance.my') }}" class="btn-secondary w-full">View My Attendance</a>
+                <a href="{{ route('employee.leaves.balance') }}" class="btn-secondary w-full">My Leave Balance</a>
             </div>
         </div>
 
-        <div>
-            <div>
-                <h3>My Leave Balance ({{ now()->year }})</h3>
-            </div>
-            <div>
-                @if($leave_balance->isEmpty())
-                    <p>No leave balance records.</p>
-                @else
-                    <div>
-                        @foreach($leave_balance as $balance)
-                            <div>
-                                <span>{{ $balance->leaveType->name }}</span>
-                                <div>
-                                    <span>{{ $balance->remaining_days }} / {{ $balance->total_days }}</span>
-                                    <span>remaining</span>
-                                </div>
+        <div class="card p-6">
+            <h3 class="mb-4 text-lg font-semibold text-gray-800">My Leave Balance ({{ now()->year }})</h3>
+            @if($leave_balance->isEmpty())
+                <p class="text-sm text-gray-500">No leave balance records.</p>
+            @else
+                <div class="space-y-3">
+                    @foreach($leave_balance as $balance)
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium text-gray-800">{{ $balance->leaveType->name }}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-medium text-gray-800">{{ $balance->remaining_days }} / {{ $balance->total_days }}</span>
+                                <span class="text-xs text-gray-500">remaining</span>
                             </div>
-                        @endforeach
-                    </div>
-                @endif
-            </div>
-        </div>
-    </div>
-
-    <div>
-        <div>
-            <div>
-                <h3>Recent Payroll</h3>
-            </div>
-            <div>
-                @if($recent_payrolls->isEmpty())
-                    <p>No payroll records.</p>
-                @else
-                    <div>
-                        @foreach($recent_payrolls as $payroll)
-                            <div>
-                                <div>
-                                    <p>{{ $payroll->month }}/{{ $payroll->year }}</p>
-                                    <p>{{ number_format($payroll->net_salary, 2) }}</p>
-                                </div>
-                                <span>
-                                    {{ ucfirst($payroll->status) }}
-                                </span>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-            </div>
-        </div>
-
-        <div>
-            <div>
-                <h3>Recent Leave Requests</h3>
-            </div>
-            <div>
-                @if($recent_leaves->isEmpty())
-                    <p>No recent leave requests.</p>
-                @else
-                    <div>
-                        @foreach($recent_leaves as $leave)
-                            <div>
-                                <div>
-                                    <p>{{ $leave->leaveType?->name ?? 'Unknown' }}</p>
-                                    <p>{{ $leave->start_date->format('M d') }} to {{ $leave->end_date->format('M d') }} ({{ $leave->days }} days)</p>
-                                </div>
-                                <span>
-                                    {{ ucfirst($leave->status) }}
-                                </span>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </div>
 
     @if(! $announcements->isEmpty())
-        <div>
-            <div>
-                <h3>Latest Announcements</h3>
-            </div>
-            <div>
+        <div class="card p-6">
+            <h3 class="mb-4 text-lg font-semibold text-gray-800">Latest Announcements</h3>
+            <div class="space-y-4">
                 @foreach($announcements as $announcement)
-                    <div>
-                        <h4>{{ $announcement->title }}</h4>
-                        <p>{{ Str::limit($announcement->content, 150) }}</p>
-                        <p>{{ $announcement->published_at?->format('M d, Y') ?? 'N/A' }}</p>
+                    <div class="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+                        <h4 class="font-medium text-gray-800">{{ $announcement->title }}</h4>
+                        <p class="mt-1 text-sm text-gray-600">{{ Str::limit($announcement->content, 150) }}</p>
+                        <p class="mt-1 text-xs text-gray-400">{{ $announcement->published_at?->format('M d, Y') ?? 'N/A' }}</p>
                     </div>
                 @endforeach
             </div>

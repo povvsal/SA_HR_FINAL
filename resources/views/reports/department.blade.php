@@ -1,41 +1,46 @@
 @extends('layouts.app')
 
+@section('header', 'Department Report')
+
 @section('content')
-<div>
-    <div>
-        <h1>Department Report</h1>
-        <div>
-            <a href="{{ route('admin.reports') }}">Back to Reports</a>
-            <a href="{{ route('admin.reports.export', 'departments') }}" target="_blank"> Export CSV
-            </a>
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-gray-800">Department Report</h1>
+        <div class="flex gap-3">
+            <a href="{{ route('admin.reports') }}" class="btn-secondary">Back to Reports</a>
+            <a href="{{ route('admin.reports.export', 'departments') }}" target="_blank" class="btn-secondary">Export CSV</a>
         </div>
     </div>
 
-    <div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Department</th>
-                    <th>Manager</th>
-                    <th>Employees</th>
-                    <th>Budget</th>
-                    <th>Description</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($departments as $dept)
+    <div class="card">
+        <div class="overflow-x-auto">
+            <table class="table">
+                <thead>
                     <tr>
-                        <td>{{ $dept->name }}</td>
-                        <td>{{ $dept->manager?->name ?? 'N/A' }}</td>
-                        <td>{{ $dept->employees_count }}</td>
-                        <td>${{ number_format($dept->budget, 2) }}</td>
-                        <td>{{ Str::limit($dept->description ?? 'N/A', 50) }}</td>
+                        <th class="table-th">Department</th>
+                        <th class="table-th">Manager</th>
+                        <th class="table-th">Employees</th>
+                        <th class="table-th">Budget</th>
+                        <th class="table-th">Description</th>
                     </tr>
-                @empty
-                    <tr><td colspan="5">No departments found.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @forelse($departments as $dept)
+                        <tr>
+                            <td class="table-td font-medium text-gray-800">{{ $dept->name }}</td>
+                            <td class="table-td">{{ $dept->manager?->name ?? 'N/A' }}</td>
+                            <td class="table-td">{{ $dept->employees_count }}</td>
+                            <td class="table-td">${{ number_format($dept->budget, 2) }}</td>
+                            <td class="table-td">{{ \Illuminate\Support\Str::limit($dept->description ?? 'N/A', 50) }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="table-td text-center text-gray-500">No departments found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection

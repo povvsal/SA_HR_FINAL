@@ -1,189 +1,203 @@
 @extends('layouts.app')
 
+@section('header', 'Employee Profile')
+
 @section('content')
-<div>
-    <div>
-        <h1>Employee Profile</h1>
-        <div>
-            <a href="{{ route('employees.edit', $employee->id) }}"> Edit
-            </a>
-            <a href="{{ route('employees.index') }}"> Back to List
-            </a>
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-gray-800">Employee Profile</h1>
+        <div class="flex gap-3">
+            <a href="{{ route('employees.edit', $employee->id) }}" class="btn-secondary">Edit</a>
+            <a href="{{ route('employees.index') }}" class="btn-secondary">Back to List</a>
         </div>
     </div>
 
-    <div>
-        <div>
-            @if($employee->photo)
-                <img src="{{ asset('storage/' . $employee->photo) }}" alt="Profile">
-            @else
-                <div>
-                    <span>{{ substr($employee->name, 0, 1) }}</span>
-                </div>
-            @endif
-            <h2>{{ $employee->name }}</h2>
-            <p>{{ $employee->position?->title ?? 'N/A' }}</p>
-            <p>{{ $employee->department?->name ?? 'N/A' }}</p>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="card p-6 text-center">
+            <div class="avatar-lg mx-auto mb-4">
+                @if($employee->photo)
+                    <img src="{{ asset('storage/' . $employee->photo) }}" alt="Profile" class="h-full w-full rounded-full object-cover">
+                @else
+                    <div class="flex h-full w-full items-center justify-center rounded-full bg-primary-600 text-white">{{ substr($employee->name, 0, 1) }}</div>
+                @endif
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">{{ $employee->name }}</h2>
+            <p class="text-gray-600">{{ $employee->position?->title ?? 'N/A' }}</p>
+            <p class="text-sm text-gray-500">{{ $employee->department?->name ?? 'N/A' }}</p>
 
-            <form method="POST" action="{{ route('employees.reset-password', $employee->id) }}">
+            <form method="POST" action="{{ route('employees.reset-password', $employee->id) }}" class="mt-4">
                 @csrf
-                <div>
-                    <input type="password" name="password" required placeholder="New password">
-                    <input type="password" name="password_confirmation" required placeholder="Confirm">
+                <div class="mb-3">
+                    <input type="password" name="password" required placeholder="New password" class="form-input">
+                    @error('password') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
-                <button type="submit"> Reset Password
-                </button>
+                <div class="mb-3">
+                    <input type="password" name="password_confirmation" required placeholder="Confirm" class="form-input">
+                </div>
+                <button type="submit" class="btn-danger w-full">Reset Password</button>
             </form>
         </div>
 
-        <div>
-            <div>
-                <h3>Personal Information</h3>
-                <div>
+        <div class="lg:col-span-2 space-y-6">
+            <div class="card p-6">
+                <h3 class="mb-4 text-lg font-semibold text-gray-800">Personal Information</h3>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                        <label>Full Name</label>
-                        <p>{{ $employee->name }}</p>
+                        <label class="form-label">Full Name</label>
+                        <p class="text-gray-800">{{ $employee->name }}</p>
                     </div>
                     <div>
-                        <label>Email</label>
-                        <p>{{ $employee->email }}</p>
+                        <label class="form-label">Email</label>
+                        <p class="text-gray-800">{{ $employee->email }}</p>
                     </div>
                     <div>
-                        <label>Employee ID</label>
-                        <p>{{ $employee->employee_id }}</p>
+                        <label class="form-label">Employee ID</label>
+                        <p class="text-gray-800">{{ $employee->employee_id }}</p>
                     </div>
                     <div>
-                        <label>Role</label>
-                        <p>{{ ucfirst($employee->role) }}</p>
+                        <label class="form-label">Role</label>
+                        <p class="text-gray-800">{{ ucfirst($employee->role) }}</p>
                     </div>
                     <div>
-                        <label>Phone</label>
-                        <p>{{ $employee->phone ?? 'N/A' }}</p>
+                        <label class="form-label">Phone</label>
+                        <p class="text-gray-800">{{ $employee->phone ?? 'N/A' }}</p>
                     </div>
                     <div>
-                        <label>Date of Birth</label>
-                        <p>{{ $employee->date_of_birth?->format('Y-m-d') ?? 'N/A' }}</p>
+                        <label class="form-label">Date of Birth</label>
+                        <p class="text-gray-800">{{ $employee->date_of_birth?->format('Y-m-d') ?? 'N/A' }}</p>
                     </div>
                     <div>
-                        <label>Gender</label>
-                        <p>{{ ucfirst($employee->gender ?? 'N/A') }}</p>
+                        <label class="form-label">Gender</label>
+                        <p class="text-gray-800">{{ ucfirst($employee->gender ?? 'N/A') }}</p>
                     </div>
                     <div>
-                        <label>Hire Date</label>
-                        <p>{{ $employee->hire_date?->format('Y-m-d') ?? 'N/A' }}</p>
+                        <label class="form-label">Hire Date</label>
+                        <p class="text-gray-800">{{ $employee->hire_date?->format('Y-m-d') ?? 'N/A' }}</p>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="form-label">Address</label>
+                        <p class="text-gray-800">{{ $employee->address ?? 'N/A' }}</p>
                     </div>
                     <div>
-                        <label>Address</label>
-                        <p>{{ $employee->address ?? 'N/A' }}</p>
+                        <label class="form-label">Employment Status</label>
+                        <p class="text-gray-800">{{ ucfirst($employee->employment_status) }}</p>
                     </div>
                     <div>
-                        <label>Employment Status</label>
-                        <p>{{ ucfirst($employee->employment_status) }}</p>
-                    </div>
-                    <div>
-                        <label>Base Salary</label>
-                        <p>${{ number_format($employee->base_salary, 2) }}</p>
+                        <label class="form-label">Base Salary</label>
+                        <p class="text-gray-800">${{ number_format($employee->base_salary, 2) }}</p>
                     </div>
                 </div>
             </div>
 
-            <div>
-                <h3>Leave Balance ({{ now()->year }})</h3>
+            <div class="card p-6">
+                <h3 class="mb-4 text-lg font-semibold text-gray-800">Leave Balance ({{ now()->year }})</h3>
                 @if($currentLeaveBalance->isEmpty())
-                    <p>No leave balance records.</p>
+                    <p class="text-sm text-gray-500">No leave balance records.</p>
                 @else
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Leave Type</th>
-                                <th>Total</th>
-                                <th>Used</th>
-                                <th>Remaining</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($currentLeaveBalance as $balance)
+                    <div class="overflow-x-auto">
+                        <table class="table">
+                            <thead>
                                 <tr>
-                                    <td>{{ $balance->leaveType->name }}</td>
-                                    <td>{{ $balance->total_days }}</td>
-                                    <td>{{ $balance->used_days }}</td>
-                                    <td>{{ $balance->remaining_days }}</td>
+                                    <th class="table-th">Leave Type</th>
+                                    <th class="table-th">Total</th>
+                                    <th class="table-th">Used</th>
+                                    <th class="table-th">Remaining</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                @foreach($currentLeaveBalance as $balance)
+                                    <tr>
+                                        <td class="table-td">{{ $balance->leaveType->name }}</td>
+                                        <td class="table-td">{{ $balance->total_days }}</td>
+                                        <td class="table-td">{{ $balance->used_days }}</td>
+                                        <td class="table-td">{{ $balance->remaining_days }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 @endif
             </div>
 
-            <div>
-                <h3>Recent Attendance</h3>
+            <div class="card p-6">
+                <h3 class="mb-4 text-lg font-semibold text-gray-800">Recent Attendance</h3>
                 @if($recentAttendance->isEmpty())
-                    <p>No attendance records.</p>
+                    <p class="text-sm text-gray-500">No attendance records.</p>
                 @else
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Check In</th>
-                                <th>Check Out</th>
-                                <th>Worked</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($recentAttendance as $att)
+                    <div class="overflow-x-auto">
+                        <table class="table">
+                            <thead>
                                 <tr>
-                                    <td>{{ $att->date->format('Y-m-d') }}</td>
-                                    <td>{{ $att->check_in?->format('H:i') ?? 'N/A' }}</td>
-                                    <td>{{ $att->check_out?->format('H:i') ?? 'N/A' }}</td>
-                                    <td>{{ $att->worked_hours }} hrs</td>
-                                    <td>
-                                        <span>
-                                            {{ ucfirst($att->status) }}
-                                        </span>
-                                    </td>
+                                    <th class="table-th">Date</th>
+                                    <th class="table-th">Check In</th>
+                                    <th class="table-th">Check Out</th>
+                                    <th class="table-th">Worked</th>
+                                    <th class="table-th">Status</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                @foreach($recentAttendance as $att)
+                                    <tr>
+                                        <td class="table-td">{{ $att->date->format('Y-m-d') }}</td>
+                                        <td class="table-td">{{ $att->check_in?->format('H:i') ?? 'N/A' }}</td>
+                                        <td class="table-td">{{ $att->check_out?->format('H:i') ?? 'N/A' }}</td>
+                                        <td class="table-td">{{ $att->worked_hours }} hrs</td>
+                                        <td class="table-td">
+                                            <span class="status-badge
+                                                @if($att->status == 'present') bg-success-100 text-success-800
+                                                @elseif($att->status == 'absent') bg-danger-100 text-danger-800
+                                                @else bg-warning-100 text-warning-800 @endif">
+                                                {{ ucfirst($att->status) }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 @endif
             </div>
 
-            <div>
-                <h3>Payroll History</h3>
+            <div class="card p-6">
+                <h3 class="mb-4 text-lg font-semibold text-gray-800">Payroll History</h3>
                 @if($employee->payrolls->isEmpty())
-                    <p>No payroll records.</p>
+                    <p class="text-sm text-gray-500">No payroll records.</p>
                 @else
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Period</th>
-                                <th>Net Salary</th>
-                                <th>Status</th>
-                                <th>Payslip</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($employee->payrolls as $payroll)
+                    <div class="overflow-x-auto">
+                        <table class="table">
+                            <thead>
                                 <tr>
-                                    <td>{{ $payroll->month }}/{{ $payroll->year }}</td>
-                                    <td>${{ number_format($payroll->net_salary, 2) }}</td>
-                                    <td>
-                                        <span>
-                                            {{ ucfirst($payroll->status) }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        @if($payroll->payslip)
-                                            <a href="{{ route('payroll.pdf', $payroll->id) }}" target="_blank">View PDF</a>
-                                        @else
-                                            <span>N/A</span>
-                                        @endif
-                                    </td>
+                                    <th class="table-th">Period</th>
+                                    <th class="table-th">Net Salary</th>
+                                    <th class="table-th">Status</th>
+                                    <th class="table-th">Payslip</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                @foreach($employee->payrolls as $payroll)
+                                    <tr>
+                                        <td class="table-td">{{ $payroll->month }}/{{ $payroll->year }}</td>
+                                        <td class="table-td">${{ number_format($payroll->net_salary, 2) }}</td>
+                                        <td class="table-td">
+                                            <span class="status-badge
+                                                @if($payroll->status == 'paid') bg-success-100 text-success-800
+                                                @elseif($payroll->status == 'pending') bg-warning-100 text-warning-800
+                                                @else bg-gray-100 text-gray-800 @endif">
+                                                {{ ucfirst($payroll->status) }}
+                                            </span>
+                                        </td>
+                                        <td class="table-td">
+                                            @if($payroll->payslip)
+                                                <a href="{{ route('payroll.pdf', $payroll->id) }}" target="_blank" class="text-sm text-primary-600 hover:underline">View PDF</a>
+                                            @else
+                                                <span class="text-sm text-gray-500">N/A</span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 @endif
             </div>
         </div>

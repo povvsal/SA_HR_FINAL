@@ -1,83 +1,89 @@
 @extends('layouts.app')
 
+@section('header', 'Add Salary Component')
+
 @section('content')
-<div>
-    <div>
-        <h1>Add Salary Component</h1>
-        <a href="{{ route('salary-components.index') }}">Back</a>
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-gray-800">Add Salary Component</h1>
+        <a href="{{ route('salary-components.index') }}" class="btn-secondary">Back</a>
     </div>
 
-    <form method="POST" action="{{ route('salary-components.store') }}">
-        @csrf
+    <div class="card p-6">
+        <form method="POST" action="{{ route('salary-components.store') }}" id="component-form">
+            @csrf
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                    <label class="form-label">Type *</label>
+                    <select name="type" required class="form-input @error('type') border-danger-500 @enderror">
+                        <option value="allowance" {{ old('type') == 'allowance' ? 'selected' : '' }}>Allowance</option>
+                        <option value="deduction" {{ old('type') == 'deduction' ? 'selected' : '' }}>Deduction</option>
+                        <option value="bonus" {{ old('type') == 'bonus' ? 'selected' : '' }}>Bonus</option>
+                        <option value="overtime" {{ old('type') == 'overtime' ? 'selected' : '' }}>Overtime</option>
+                    </select>
+                    @error('type') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
 
-        <div>
-            <div>
-                <label>Type *</label>
-                <select name="type" required>
-                    <option value="allowance" {{ old('type') == 'allowance' ? 'selected' : '' }}>Allowance</option>
-                    <option value="deduction" {{ old('type') == 'deduction' ? 'selected' : '' }}>Deduction</option>
-                    <option value="bonus" {{ old('type') == 'bonus' ? 'selected' : '' }}>Bonus</option>
-                    <option value="overtime" {{ old('type') == 'overtime' ? 'selected' : '' }}>Overtime</option>
-                </select>
-                @error('type') <p>{{ $message }}</p> @enderror
+                <div>
+                    <label class="form-label">Employee *</label>
+                    <select name="employee_id" required class="form-input @error('employee_id') border-danger-500 @enderror">
+                        <option value="">Select Employee</option>
+                        @foreach($employees as $emp)
+                            <option value="{{ $emp->id }}" {{ old('employee_id') == $emp->id ? 'selected' : '' }}>{{ $emp->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('employee_id') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="form-label">Name *</label>
+                    <input type="text" name="name" value="{{ old('name') }}" required class="form-input @error('name') border-danger-500 @enderror">
+                    @error('name') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="form-label">Amount *</label>
+                    <input type="number" name="amount" value="{{ old('amount', 0) }}" step="0.01" required class="form-input @error('amount') border-danger-500 @enderror">
+                    @error('amount') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="sm:col-span-2">
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" name="is_taxable" value="1" {{ old('is_taxable') ? 'checked' : '' }} id="is_taxable" class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                        <label for="is_taxable" class="text-sm text-gray-700">Is Taxable</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">Month (optional)</label>
+                    <input type="number" name="month" value="{{ old('month') }}" min="1" max="12" class="form-input">
+                </div>
+
+                <div>
+                    <label class="form-label">Year (optional)</label>
+                    <input type="number" name="year" value="{{ old('year') }}" min="1900" max="2100" class="form-input">
+                </div>
+
+                <div>
+                    <label class="form-label">Effective From</label>
+                    <input type="date" name="effective_from" value="{{ old('effective_from') }}" class="form-input">
+                </div>
+
+                <div>
+                    <label class="form-label">Effective To</label>
+                    <input type="date" name="effective_to" value="{{ old('effective_to') }}" class="form-input">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="form-label">Notes</label>
+                    <textarea name="notes" rows="2" class="form-input">{{ old('notes') }}</textarea>
+                </div>
             </div>
+        </form>
+    </div>
 
-            <div>
-                <label>Employee *</label>
-                <select name="employee_id" required>
-                    <option value="">Select Employee</option>
-                    @foreach($employees as $emp)
-                        <option value="{{ $emp->id }}" {{ old('employee_id') == $emp->id ? 'selected' : '' }}>{{ $emp->name }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div>
-                <label>Name *</label>
-                <input type="text" name="name" value="{{ old('name') }}" required>
-            </div>
-
-            <div>
-                <label>Amount *</label>
-                <input type="number" name="amount" value="{{ old('amount', 0) }}" step="0.01" required>
-            </div>
-
-            <div>
-                <input type="checkbox" name="is_taxable" value="1" {{ old('is_taxable') ? 'checked' : '' }}
-                    id="is_taxable">
-                <label for="is_taxable">Is Taxable</label>
-            </div>
-
-            <div>
-                <label>Month (optional)</label>
-                <input type="number" name="month" value="{{ old('month') }}" min="1" max="12">
-            </div>
-
-            <div>
-                <label>Year (optional)</label>
-                <input type="number" name="year" value="{{ old('year') }}" min="1900" max="2100">
-            </div>
-
-            <div>
-                <label>Effective From</label>
-                <input type="date" name="effective_from" value="{{ old('effective_from') }}">
-            </div>
-
-            <div>
-                <label>Effective To</label>
-                <input type="date" name="effective_to" value="{{ old('effective_to') }}">
-            </div>
-
-            <div>
-                <label>Notes</label>
-                <textarea name="notes" rows="2">{{ old('notes') }}</textarea>
-            </div>
-        </div>
-
-        <div>
-            <button type="submit"> Save
-            </button>
-        </div>
-    </form>
+    <div class="flex justify-end">
+        <button type="submit" form="component-form" class="btn-primary">Save</button>
+    </div>
 </div>
 @endsection

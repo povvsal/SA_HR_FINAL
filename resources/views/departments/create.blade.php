@@ -1,46 +1,50 @@
 @extends('layouts.app')
 
+@section('header', 'Add Department')
+
 @section('content')
-<div>
-    <div>
-        <h1>Add Department</h1>
-        <a href="{{ route('departments.index') }}">Back</a>
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-gray-800">Add Department</h1>
+        <a href="{{ route('departments.index') }}" class="btn-secondary">Back</a>
     </div>
 
-    <form method="POST" action="{{ route('departments.store') }}">
-        @csrf
+    <div class="card p-6">
+        <form method="POST" action="{{ route('departments.store') }}" id="department-form">
+            @csrf
+            <div class="space-y-4">
+                <div>
+                    <label class="form-label">Name *</label>
+                    <input type="text" name="name" value="{{ old('name') }}" required class="form-input @error('name') border-danger-500 @enderror">
+                    @error('name') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
 
-        <div>
-            <div>
-                <label>Name *</label>
-                <input type="text" name="name" value="{{ old('name') }}" required>
-                @error('name') <p>{{ $message }}</p> @enderror
+                <div>
+                    <label class="form-label">Manager</label>
+                    <select name="manager_id" class="form-input @error('manager_id') border-danger-500 @enderror">
+                        <option value="">Select Manager</option>
+                        @foreach($managers as $manager)
+                            <option value="{{ $manager->id }}" {{ old('manager_id') == $manager->id ? 'selected' : '' }}>{{ $manager->name }} ({{ $manager->role }})</option>
+                        @endforeach
+                    </select>
+                    @error('manager_id') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="form-label">Budget</label>
+                    <input type="number" name="budget" value="{{ old('budget', 0) }}" step="0.01" class="form-input">
+                </div>
+
+                <div>
+                    <label class="form-label">Description</label>
+                    <textarea name="description" rows="3" class="form-input">{{ old('description') }}</textarea>
+                </div>
             </div>
+        </form>
+    </div>
 
-            <div>
-                <label>Manager</label>
-                <select name="manager_id">
-                    <option value="">Select Manager</option>
-                    @foreach($managers as $manager)
-                        <option value="{{ $manager->id }}" {{ old('manager_id') == $manager->id ? 'selected' : '' }}>{{ $manager->name }} ({{ $manager->role }})</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div>
-                <label>Budget</label>
-                <input type="number" name="budget" value="{{ old('budget', 0) }}" step="0.01">
-            </div>
-
-            <div>
-                <label>Description</label>
-                <textarea name="description" rows="3">{{ old('description') }}</textarea>
-            </div>
-        </div>
-
-        <div>
-            <button type="submit">Save</button>
-        </div>
-    </form>
+    <div class="flex justify-end">
+        <button type="submit" form="department-form" class="btn-primary">Save</button>
+    </div>
 </div>
 @endsection

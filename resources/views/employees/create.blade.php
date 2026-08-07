@@ -11,6 +11,7 @@
 
     <div class="card p-6">
         <form method="POST" action="{{ route('employees.store') }}" enctype="multipart/form-data" id="employee-form" class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            @csrf
             <div class="lg:col-span-1">
                 <label class="form-label">Profile Photo</label>
                 <input type="file" name="photo" accept="image/*" class="file-input">

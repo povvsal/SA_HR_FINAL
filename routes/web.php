@@ -96,10 +96,10 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('payroll/{payroll}', [PayrollController::class, 'destroy'])->name('payroll.destroy');
         Route::get('payroll/{payroll}/edit', [PayrollController::class, 'edit'])->name('payroll.edit');
         Route::put('payroll/{payroll}', [PayrollController::class, 'update'])->name('payroll.update');
-        Route::get('payroll/{payroll}', [PayrollController::class, 'show'])->name('payroll.show');
         Route::post('payroll', [PayrollController::class, 'store'])->name('payroll.store');
         Route::get('payroll/create', [PayrollController::class, 'create'])->name('payroll.create');
         Route::get('payroll', [PayrollController::class, 'index'])->name('payroll.index');
+        Route::get('payroll/{payroll}', [PayrollController::class, 'show'])->name('payroll.show');
 
         Route::post('leave/{leaveRequest}/approve', [LeaveController::class, 'approve'])->name('leave.approve');
         Route::post('leave/{leaveRequest}/reject', [LeaveController::class, 'reject'])->name('leave.reject');

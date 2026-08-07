@@ -13,10 +13,10 @@ class UpdateDepartmentRequest extends FormRequest
 
     public function rules(): array
     {
-        $id = $this->route('department');
+        $id = $this->route('department')->id;
 
         return [
-            'name' => 'required|string|max:255|unique:departments,name,'.$id,
+            'name' => 'required|string|max:255|unique:departments,name,'.$id.',id',
             'description' => 'nullable|string',
             'manager_id' => 'nullable|exists:users,id',
             'budget' => 'nullable|numeric|min:0',

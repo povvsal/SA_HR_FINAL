@@ -15,14 +15,14 @@ class UpdateEmployeeRequest extends FormRequest
 
     public function rules(): array
     {
-        $employeeId = $this->route('employee');
+        $employeeId = $this->route('employee')->id;
 
         return [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,'.$employeeId,
+            'email' => 'required|email|unique:users,email,'.$employeeId.',id',
             'password' => 'nullable|string|min:8|confirmed',
-            'role' => ['required', Rule::enum(...Roles::cases())],
-            'employee_id' => 'required|string|max:50|unique:users,employee_id,'.$employeeId,
+            'role' => ['required', Rule::enum(Roles::class)],
+            'employee_id' => 'required|string|max:50|unique:users,employee_id,'.$employeeId.',id',
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:500',
             'date_of_birth' => 'nullable|date',

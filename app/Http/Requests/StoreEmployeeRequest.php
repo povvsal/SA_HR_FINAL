@@ -19,7 +19,7 @@ class StoreEmployeeRequest extends FormRequest
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
-            'role' => ['required', Rule::enum(...Roles::cases())],
+            'role' => ['required', Rule::enum(Roles::class)],
             'employee_id' => 'required|string|max:50|unique:users,employee_id',
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:500',
